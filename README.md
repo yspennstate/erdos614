@@ -1,6 +1,7 @@
 # Erdős Problem 614 for fixed k: orders of growth, the case k=5, and small values
 
-Paper (`erdos614.pdf`, source `erdos614.tex`) by Yitzchak Shmalo.
+Paper (`erdos614.pdf`, source `erdos614.tex`) by Yitzchak Shmalo. Archived on Zenodo:
+https://doi.org/10.5281/zenodo.25072443
 
 ## Code
 
