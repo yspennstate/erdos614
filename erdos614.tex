@@ -1,0 +1,639 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ex}{\mathrm{ex}}
+\newcommand{\cF}{\mathcal{F}}
+\title{Erd\H{o}s Problem 614 for fixed $k$: orders of growth,\\ the case $k=5$, and small values}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the least number $f(n,k)$ of edges of an $n$-vertex graph in which every set of $k+2$ vertices induces a
+subgraph of maximum degree at least $k$. Equivalently, $\binom n2-f(n,k)$ is the Tur\'an number of the family $\cF_k$
+of graphs on $k+2$ vertices with minimum degree at least $2$. For fixed $k$ we determine the order of
+$\binom n2-f(n,k)$ up to the even-girth problem for bipartite graphs, and exactly for $k\in\{2,3,4,5,7,8,13\}$. For
+odd $k$ the order is about $n^{1+3/k}$ rather than $n^{1+2/(k+2)}$, so $f(n,k)$ is not monotone in $k$. We show
+$f(n,3)=n^2/2-(\tfrac12+o(1))n^{3/2}$, $f(n,5)=n^2/2-(2^{-3/2}+o(1))n^{3/2}$ and
+$\binom n2-f(n,4)\le(\tfrac12+o(1))n^{4/3}$, with equality along a sequence of $n$. We also bound the number of edges
+of bipartite graphs with no $C_6$ and no $K_{2,t}$, and compute $f(n,k)$ exactly for small $n$.
+\end{abstract}
+\noindent\textit{Mathematics Subject Classification (2020):} 05C35, 05C38.\\
+\textit{Keywords:} Tur\'an number, even cycles, generalized quadrangle, polarity graph, Erd\H{o}s problems.
+
+\section{Introduction}
+Call a graph $G$ on $n$ vertices admissible if every set $S$ of $k+2$ vertices induces a subgraph $G[S]$ with a vertex
+of degree at least $k$ in $G[S]$. Erd\H{o}s asked for the least number $f(n,k)$ of edges of an admissible graph
+(Problem 614 in Bloom's database \cite{ep614}). Let $H$ be the complement of $G$. Tang and Ma \cite{tangma} observed
+that a vertex has degree at least $k$ in $G[S]$, $|S|=k+2$, exactly when it has degree at most $1$ in $H[S]$. Hence $G$
+is admissible if and only if $H$ contains no subgraph on $k+2$ vertices with minimum degree at least $2$, and
+\[
+  f(n,k)=\binom n2-\ex(n,\cF_k),\qquad \cF_k=\{F: |V(F)|=k+2,\ \delta(F)\ge 2\}.
+\]
+They treat $k\le 3$. Write $D_k(n)=\ex(n,\cF_k)$ and $m=k+2$. Throughout, $\delta$ denotes minimum degree, $c$ and
+$C$ denote positive constants that may change from line to line, and $\approx$ gives a numerical value rounded to the
+digits shown.
+
+The regime where $k$ is close to $n$ was studied earlier under a different name. Erd\H{o}s, Reid, Schelp and Staton
+\cite{erss} and Pikhurko and Thomason \cite{pt} consider $q(n;j;l)$, the least size of a graph on $n+j+l$ vertices in
+which every $(n+j)$-set spans a vertex of degree at least $n$; thus $f(N,K)=q(K;2;N-K-2)$. The exact formula of
+\cite{erss} applies when $N-K=O(\sqrt K)$ and the asymptotics of \cite{pt} when $\sqrt{N\log N}=o(K)$. This paper is about
+fixed $k$ and $n\to\infty$.
+
+Our results are as follows. Theorem~\ref{thm:orders} gives the order of $D_k(n)$ for every $k$, up to the even-girth
+problem; Corollary~\ref{cor:reversal} shows that $f(n,2l-1)<f(n,2l-2)$ for infinitely many $l$ and all large $n$.
+Theorem~\ref{thm:k3} identifies $D_3(n)\sim n^{3/2}/2$ by a theorem of Allen, Keevash, Sudakov and Verstra\"ete
+\cite{aksv}. For $k=4$, polarity graphs of generalized quadrangles give $\limsup D_4(n)/n^{4/3}\ge 1/2$
+(Proposition~\ref{prop:polarity}), and Theorem~\ref{thm:k4} shows, by the path counting of Lam and Verstra\"ete
+\cite{lv}, that the upper limit is exactly $1/2$; for bipartite hosts the constant is $2^{-4/3}$ (Corollary~\ref{cor:bip4}). The same bound holds for bipartite graphs
+with no $C_6$ and no $K_{2,t}$ as long as $t=o(N^{1/3})$ (Proposition~\ref{prop:bipt}), and fails for
+$t>0.617(N/2)^{1/3}$ (Proposition~\ref{prop:oriented}). Theorem~\ref{thm:k5} shows $D_5(n)\sim (n/2)^{3/2}$ and that near-extremal graphs are near-bipartite; it
+combines the method of \cite{aksv} with a bound for bipartite hosts (Proposition~\ref{prop:bip5}). Section~\ref{sec:small}
+lists exact values.
+
+\section{Two lemmas on girth}
+This section records two facts about short cycles that the later sections use: every member of $\cF_k$ has a cycle
+of length at most $m$, and a bipartite graph of minimum degree at least $2$ on few vertices has a short even cycle.
+\begin{lemma}\label{lem:girth}
+Every member of $\cF_k$ contains a cycle of length at most $m$, so a graph of girth greater than $m$ is $\cF_k$-free.
+Every bipartite graph on $m\in\{4,5,7\}$ vertices with minimum degree at least $2$ contains $C_4$.
+\end{lemma}
+\begin{proof}
+The first claim is clear. For the second, let the parts be $P,Q$ with $|P|\le|Q|$. Each vertex of $Q$ has two
+neighbours in $P$, so if $|Q|>\binom{|P|}2$ two vertices of $Q$ share two neighbours. The possible splits
+$(2,2),(2,3),(2,5),(3,4)$ all satisfy this.
+\end{proof}
+
+\begin{lemma}\label{lem:parity}
+For odd $m$, every bipartite graph on $m$ vertices with minimum degree at least $2$ has girth at most
+$\gamma(m)=2\lfloor (m+1)/3\rfloor$, and the bound is attained by the theta graph with three even paths of lengths
+$a\le b\le c$, $a+b+c=m+1$, as equal as possible.
+\end{lemma}
+\begin{proof}
+An odd number of vertices cannot be covered by vertex-disjoint even cycles, so some component has cyclomatic number at
+least $2$ and contains a theta graph or two cycles joined by a (possibly trivial) path. A theta with path lengths
+$a,b,c$ and girth $g$ has $a+b,b+c,c+a\ge g$ and $a+b+c-1\ge 3g/2-1$ vertices; two cycles need at least $2g-1$. Both
+are at most $m$, so $g\le 2(m+1)/3$, and $g$ is even. The girth bound for graphs with $n$ vertices and $n+1$ edges is
+due to Bollob\'as and Szemer\'edi \cite{bs}; the parity step is the only addition.
+\end{proof}
+A brute-force check over all bipartite graphs of minimum degree $2$ gives $\gamma(5),\gamma(7),\gamma(9)=4,4,6$ for odd
+$m$ and girth $m$ for even $m\le 8$.
+
+\section{Orders of growth}
+Put $l(k)=(k+2)/2$ for even $k$ and $l(k)=\lfloor (k+3)/3\rfloor$ for odd $k$, so $2l(k)$ is the largest girth of a
+bipartite member of $\cF_k$. Let $L(l)=l$ for $l\in\{2,3,5\}$ and $L(l)=2l-2-\lfloor(2l-1)/4\rfloor$ otherwise.
+
+\begin{theorem}\label{thm:orders}
+For every $k\ge 2$ there are $c_k,C_k>0$ with
+$c_k\,n^{1+1/L(l)}\le D_k(n)\le C_k\,n^{1+1/l}$, $l=l(k)$. In particular $D_k(n)=\Theta(n^{1+1/l(k)})$ for
+$k\in\{2,3,4,5,7,8,13\}$, and for every $k$ if bipartite graphs of girth greater than $2l$ with
+$\Omega(n^{1+1/l})$ edges exist.
+\end{theorem}
+\begin{proof}
+Upper bound. For even $k$, $C_{2l}=C_m\in\cF_k$ and $\ex(n,C_{2l})=O(n^{1+1/l})$ by Bondy and Simonovits \cite{bondysim}.
+For odd $k$, the theta graph of Lemma~\ref{lem:parity} has $m$ vertices, minimum degree $2$, all paths even and
+shortest cycle $2l$; by Liu and Yang \cite[Theorem 1.3]{ly} its Tur\'an number is $O(n^{1+1/l})$.
+
+Lower bound. A bipartite graph of girth greater than $2l$ contains no member of $\cF_k$: for even $k$ by
+Lemma~\ref{lem:girth}, for odd $k$ by Lemma~\ref{lem:parity}. For $l=2,3,5$ take the incidence graphs of $PG(2,q)$ and of
+the generalized quadrangle and hexagon of order $q$ \cite{benson}; otherwise the graphs $CD(2l-3,q)$ of Lazebnik,
+Ustimenko and Woldar \cite{luw}, which are $q$-regular, bipartite, of order at most $2q^{L(l)}$ and girth at least
+$2l+2$. Disjoint copies and the density of primes fill every $n$.
+\end{proof}
+
+For $k\in\{2,4,8\}$ a non-bipartite construction does better than the bipartite ones, by a constant factor.
+
+\begin{proposition}\label{prop:polarity}
+Let $m\ge 3$. A graph with no even cycle of length at most $2m-2$ and no odd cycle of length less than $m$ contains no
+member of $\cF_{2m-4}$. Consequently, for $k=2m-4\in\{2,4,8\}$,
+\[
+\limsup_{n\to\infty}\frac{D_k(n)}{n^{1+2/(k+2)}}\ \ge\ \frac12 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $F$ have $2m-2$ vertices and minimum degree at least $2$, and suppose $F$ has no even cycle of length at most $2m-2$
+and no odd cycle shorter than $m$. Every cycle of $F$ is then odd of length at least $m$. If some component of $F$ is
+not a cycle, it contains two cycles sharing at most one vertex, which need at least $2m-1$ vertices, or a theta graph:
+three internally disjoint paths of lengths $a,b,c$ between two vertices. The three cycles of the theta graph have
+lengths $a+b$, $b+c$, $c+a$, whose sum is even, so one of them is even, and it has at most $a+b+c-1\le 2m-2$ vertices.
+So every component is a cycle; two components need $2m$ vertices, and a single cycle through all $2m-2$ vertices is even.
+Each case is impossible.
+
+For the bound, let $\Gamma$ be the incidence graph of a generalized $m$-gon of order $q$ that has a polarity $\pi$, an
+involutory automorphism exchanging points and lines; $\Gamma$ has girth $2m$. The polarity graph has the points as
+vertices, $x$ joined to $y\neq x$ when $x$ is incident with $\pi(y)$. A cycle $x_1x_2\cdots x_j$ in it gives the closed
+walk $x_1,\pi(x_2),x_3,\pi(x_4),\dots$ in $\Gamma$, of length $j$ for even $j$ and $2j$ for odd $j$, which never
+returns along the edge it came by. Such a walk contains a cycle of $\Gamma$, so $j\ge 2m$ for even $j$ and $j\ge m$ for
+odd $j$. Every vertex has degree $q$ or $q+1$, and there are $N=(q^m-1)/(q-1)$ vertices, so the graph has at least
+$qN/2=(1/2-o(1))N^{1+1/(m-1)}$ edges, and $1+1/(m-1)=1+2/(k+2)$. Polarities exist for $m=3$ and every $q$ (the
+Erd\H{o}s--R\'enyi graphs), for the symplectic quadrangle $W(q)$ with $q=2^{2a+1}$ \cite[Section 2]{fnv}, and for
+generalized hexagons of infinitely many orders; Lazebnik, Ustimenko and Woldar \cite{luwpol} use these polarities for
+even-cycle-free graphs, and Lam and Verstra\"ete \cite[Theorem 1]{lv} record that the resulting graphs have
+$\tfrac12 N^{1+1/(m-1)}+O(N)$ edges for $m\in\{3,4,6\}$. Only an infinite sequence of $q$ is needed here.
+\end{proof}
+
+For $k=2$ this is Brown's lower bound for $\ex(n,C_4)$ \cite{brown}, and $1/2$ is the right constant there
+\cite{fur}. For $k=4$ the bipartite
+construction of Theorem~\ref{thm:orders} gives $2^{-4/3}\approx 0.397$ in place of $1/2$, but for every $n$ rather than
+along a sequence. Since $C_6\in\cF_4$, the bound $\ex(n,C_6)<0.6144\,n^{4/3}$ of Das, Islam, Mohapatra and Sen
+\cite{dims}, which improves the bound $0.6272\,n^{4/3}$ of F\"uredi, Naor and Verstra\"ete \cite[Theorem 1.1]{fnv},
+applies to $D_4(n)$ for large $n$; Theorem~\ref{thm:k4} below lowers this to $(1/2+o(1))n^{4/3}$, so that
+\[
+D_4(n)\ge (2^{-4/3}-o(1))\,n^{4/3}\ \text{for all } n\qquad\text{and}\qquad \limsup_{n\to\infty}\frac{D_4(n)}{n^{4/3}}=\frac12 .
+\]
+Since $\ex(n,C_6)>0.5338\,n^{4/3}$ for infinitely many $n$ \cite[Theorem 1.1]{fnv}, the upper limit for $\cF_4$ is
+strictly smaller than for $C_6$ alone. The hexagon-free graphs of \cite[Section 2]{fnv} contain $K_{2,4}$: there a
+set $A$ of vertices of the polarity graph of $W(q)$ is chosen, the edges inside $A$ are oriented, and a new vertex
+$w_a$ is added for each $a\in A$, joined to the neighbours of $a$ outside $A$ and to the out-neighbours of $a$ in $A$.
+These are common neighbours of $a$ and $w_a$, and since the out-degrees in $A$ sum to the number of edges inside $A$,
+their number averages at least $q/2$ over $a\in A$, which is at least $4$ once $q\ge 8$.
+For $k=8$ the bipartite graphs from generalized hexagons give $2^{-6/5}\approx 0.435$.
+
+\begin{corollary}\label{cor:reversal}
+For every $l\ge 3$ with $l\not\equiv 2\pmod 3$, $f(n,2l-1)<f(n,2l-2)$ for all large $n$.
+\end{corollary}
+\begin{proof}
+Write $l=3j+r$. Then $l(2l-1)=\lfloor(2l+2)/3\rfloor$ equals $2j$ ($r=0$) or $2j+1$ ($r=1$), and in both cases
+$L(l(2l-1))<l$ (using $L=l$ for the values $3$ and $5$). So $D_{2l-1}(n)\ge c\,n^{1+1/L}$ outgrows
+$D_{2l-2}(n)\le C n^{1+1/l}$.
+\end{proof}
+The pairs $k<k'<30$ for which Theorem~\ref{thm:orders} gives $f(n,k')<f(n,k)$ for all large $n$ are $(4,5)$, $(6,7)$, $(10,11)$, $(12,13)$, $(16,17)$, $(18,19)$, $(22,23)$, $(24,25)$, $(28,29)$,
+and also $(10,13)$.
+The reason is parity: when $m$ is odd the bipartite members of $\cF_k$ have girth only about $2m/3$, so the complement can
+be much denser.
+
+\section{The constant for $k=3$}
+\begin{theorem}\label{thm:k3}
+$D_3(n)=(\tfrac12+o(1))n^{3/2}$, that is, $f(n,3)=n^2/2-(\tfrac12+o(1))n^{3/2}$.
+\end{theorem}
+\begin{proof}
+$C_5$ and $K_{2,3}$ lie in $\cF_3$, so $D_3(n)\le\ex(n,\{K_{2,3},C_5\})=(1+o(1))\,z(n,K_{2,3})=(\tfrac12+o(1))n^{3/2}$ by
+\cite[Theorem 1.5]{aksv} with $s=2$, $t=3$ (see also \cite{egm}); here $z(n,F)$ is the largest number of edges of a
+bipartite $F$-free graph on $n$ vertices. Conversely every bipartite graph on $5$ vertices with minimum degree $2$ is
+$K_{2,3}$, so a bipartite $K_{2,3}$-free graph is $\cF_3$-free, and F\"uredi's constructions \cite{fur96} give
+$z(n,K_{2,3})\ge(\tfrac12-o(1))n^{3/2}$.
+\end{proof}
+Thus $f(n,3)$ and $f(n,2)=\binom n2-\ex(n,C_4)$ agree in their first two terms, so allowing triangles and four-cycles,
+which $\cF_3$-free graphs may contain, changes the count by $o(n^{3/2})$.
+
+\section{The upper constant for $k=4$}
+The polarity graphs of Proposition~\ref{prop:polarity} have no $C_4$ and no $C_6$, and for such graphs Lam and
+Verstra\"ete \cite{lv} proved the matching upper bound $\ex(n,\{C_4,C_6\})\le\frac12n^{4/3}+O(n)$. An $\cF_4$-free graph
+may contain four-cycles, but only few of them, and their counting argument goes through.
+
+\begin{theorem}\label{thm:k4}
+$D_4(n)\le(\tfrac12+o(1))\,n^{4/3}$. Hence $\limsup_{n\to\infty}D_4(n)/n^{4/3}=\tfrac12$.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be $\cF_4$-free with maximum degree $\Delta$. A path $uabv$ below is a sequence of four distinct vertices with
+consecutive ones adjacent. We use five local facts.
+
+(a) Two vertices have at most three common neighbours, since $K_{2,4}\in\cF_4$.
+
+(b) $G$ has no two vertex-disjoint triangles, since two disjoint triangles form a member of $\cF_4$. So every triangle
+meets a fixed one, and $G$ has at most $3\Delta^2$ triangles.
+
+(c) An edge $ab$ lies in at most six four-cycles. Such a cycle is $abxya$ with $x\in N(b)$, $y\in N(a)$. If two of them
+had $\{x,y\}\cap\{x',y'\}=\emptyset$, the six vertices $a,b,x,y,x',y'$ would span a graph of minimum degree $2$ (it
+contains the hexagon $xyay'x'bx$). So the
+pairs $\{x,y\}$ meet pairwise and form a star or a triangle. In a star with centre $z$, the cycles with $x=z$ have
+$y\in N(a)\cap N(z)$ and those with $y=z$ have $x\in N(b)\cap N(z)$, at most three of each by (a); a triangle gives
+three pairs, each in at most two orders. In particular $G$ has at most $3e(G)/2$ four-cycles.
+
+(d) Two vertices $u\neq v$ are joined by at most six paths $uabv$. Two such paths with $\{a,b\}\cap\{a',b'\}=\emptyset$
+form a $C_6$, so again the pairs $\{a,b\}$ form a star or a triangle; in a star with centre $z$, $a=z$ leaves
+$b\in N(z)\cap N(v)$ and $b=z$ leaves $a\in N(u)\cap N(z)$; a triangle gives at most six paths.
+
+(e) If $u$ and $v$ are joined by two paths $uabv\neq ua'b'v$, then by (d) they share an inner vertex. If $a=a'$, then
+$v$ lies on the four-cycle $abvb'$ and $u$ is adjacent to $a$; if $b=b'$, symmetrically. If $a=b'$, then $ua'a$ is a
+triangle and $v$ is adjacent to $a$; if $b=a'$, then $uab$ is a triangle and $v$ is adjacent to $b$. In every case one
+of $u,v$ lies on a four-cycle or a triangle and the other is adjacent to one of its vertices. By (b) and (c) the number
+of such ordered pairs is at most $2\cdot 4\cdot 4\Delta\cdot\tfrac32e(G)+2\cdot 3\cdot 3\Delta\cdot 3\Delta^2
+=48\Delta e(G)+54\Delta^3$.
+
+Fix $\varepsilon>0$, suppose $e(G)\ge(\frac12+2\varepsilon)n^{4/3}$ with $n$ large, and put
+$g(m)=(\frac12+\varepsilon)m^{4/3}$. While the current graph, on $m$ vertices, has a vertex of degree at most
+$\frac43(\frac12+\varepsilon)(m-1)^{1/3}\le g(m)-g(m-1)$, delete it. The difference $e-g(m)$ never decreases, so the
+final graph $H$, on $m$ vertices, has $e(H)\ge g(m)+\varepsilon n^{4/3}$; as $e(H)\le m^2/2$, $m\ge(2\varepsilon)^{1/2}n^{2/3}$
+is large. Its minimum degree is $\delta>\frac23(m-1)^{1/3}$ and its average degree is $d=2e(H)/m\ge(1+2\varepsilon)m^{1/3}$.
+From here on $\Delta$ is the maximum degree of $H$, to which (a)--(e) apply since $H$ is $\cF_4$-free. A vertex of
+degree $\Delta$ starts at least $\Delta(\delta-1)(\delta-2)$ paths $uabv$, and by (d) each end $v$ takes at most six of
+them, so $\Delta\le 6m/((\delta-1)(\delta-2))=O(m^{1/3})$.
+
+Let $W$ be the number of walks $v_0v_1v_2v_3$ in $H$ with $v_{i+1}\neq v_{i-1}$. Since $H$ has minimum degree at least
+$2$, Alon, Hoory and Linial \cite{ahl} (in the form of \cite[Proposition 6]{lv}) give $W\ge md(d-1)^2$. Such a walk is a
+path unless $v_3=v_0$, and those walks run around triangles, $6\cdot 3\Delta^2$ of them at most. Counting the paths by
+their ordered pair of ends, with at most one path for all pairs but those in (e) and at most six for those,
+\[
+md(d-1)^2-18\Delta^2\ \le\ m(m-1)+6\,(48\Delta e(H)+54\Delta^3)\ =\ m^2+O(m^{5/3}),
+\]
+using $e(H)\le m\Delta/2$. With $d\ge(1+2\varepsilon)m^{1/3}$ the left side is at least $(1+2\varepsilon)^3m^2(1-O(m^{-1/3}))$,
+a contradiction for large $m$. So $D_4(n)\le(\frac12+2\varepsilon)n^{4/3}$ for large $n$, for every $\varepsilon>0$. The
+lower bound for the upper limit is Proposition~\ref{prop:polarity}.
+\end{proof}
+
+A bipartite graph on six vertices with minimum degree $2$ is $K_{2,4}$ or has parts of size three, and then it is
+$K_{3,3}$ less a matching, which contains $C_6$. So a bipartite graph is $\cF_4$-free exactly when it has no $C_6$ and no
+$K_{2,4}$.
+
+\begin{corollary}\label{cor:bip4}
+A bipartite graph on $N$ vertices with no $C_6$ and no $K_{2,4}$ has at most $(1+o(1))(N/2)^{4/3}$ edges. The incidence
+graphs of generalized quadrangles attain this for every $N$, up to the factor $1+o(1)$.
+\end{corollary}
+
+\begin{proof}
+Run the proof of Theorem~\ref{thm:k4} with $g(m)=(2^{-4/3}+\varepsilon)m^{4/3}$. Deleting vertices keeps $H$
+bipartite, with parts $X$ and $Y$, and $H$ has no triangles. The two ends of a path $uabv$ lie in different parts, so
+there are at most $2|X|\cdot|Y|\le m^2/2$ ordered pairs of ends, and the counting gives $md(d-1)^2\le m^2/2+O(m^{5/3})$, that
+is $d\le(1+o(1))(m/2)^{1/3}$, while $d\ge 2g(m)/m=(2^{-1/3}+2\varepsilon)m^{1/3}$. For the lower bound let $q$ be the
+largest prime with $2(q^3+q^2+q+1)\le N$; by Baker, Harman and Pintz \cite{bhp}, $q=(1-o(1))(N/2)^{1/3}$. The incidence
+graph of a generalized quadrangle of order $q$ \cite{benson}, with isolated vertices added, has girth eight,
+so no $C_6$ and no $C_4$, and $(q+1)^2(q^2+1)=(1-o(1))(N/2)^{4/3}$ edges.
+\end{proof}
+
+F\"uredi, Naor and Verstra\"ete \cite[Section 2]{fnv} glue two copies of the incidence graph of a generalized quadrangle
+along one part and obtain hexagon-free bipartite graphs with $(2\cdot 3^{-4/3}+o(1))N^{4/3}\approx 0.462\,N^{4/3}$ edges
+for infinitely many $N$, against $2^{-4/3}\approx 0.397$ here; their graphs contain $K_{2,q+1}$, since a vertex and its copy
+have the same neighbourhood. By Corollary~\ref{cor:bip4} this is necessary: four-cycles can raise the hexagon-free
+constant only through large complete bipartite subgraphs $K_{2,t}$, and by the next proposition $t$ has to be at
+least of order $N^{1/3}$.
+
+\begin{proposition}\label{prop:bipt}
+For every $\varepsilon>0$ there are $c>0$ and $N_0$ such that every bipartite graph on $N\ge N_0$ vertices with no $C_6$
+and no $K_{2,t}$, where $2\le t\le cN^{1/3}$, has at most $(2^{-4/3}+\varepsilon)N^{4/3}$ edges. In particular, if
+$t=t(N)=o(N^{1/3})$, such graphs have at most $(1+o(1))(N/2)^{4/3}$ edges.
+\end{proposition}
+
+\begin{proof}
+We may take $\varepsilon\le\frac12$. Let $G$ be such a graph with more than $(2^{-4/3}+\varepsilon)N^{4/3}$ edges, and
+delete vertices as in the proof of Theorem~\ref{thm:k4}, with $g(m)=(2^{-4/3}+\varepsilon/2)m^{4/3}$. The final graph
+$H$, on $m$ vertices, is bipartite with parts $X$ and $Y$, has no $C_6$ and no $K_{2,t}$, minimum degree
+$\delta>\frac23\,2^{-1/3}(m-1)^{1/3}$, average degree $d\ge(2^{-1/3}+\varepsilon)m^{1/3}$, and $e(H)\ge\frac\varepsilon2
+N^{4/3}$. By \cite[Theorem 1.2]{fnv}, a bipartite hexagon-free graph with parts of sizes $m_1$ and $m_2$ has fewer than
+$2^{1/3}(m_1m_2)^{2/3}+16(m_1+m_2)$ edges, so $e(H)<m^{4/3}/2+16m$; hence $\varepsilon N^{4/3}<m^{4/3}+32N$, and
+$m\ge(\varepsilon/2)^{3/4}N$ for large $N$.
+
+Two vertices of $H$ have at most $t-1$ common neighbours. Let $abxya$ and $abx'y'a$ be four-cycles through an edge $ab$,
+with $x\in N(b)$ and $y\in N(a)$. If $\{x,y\}\cap\{x',y'\}=\emptyset$ then $xyay'x'bx$ is a hexagon, and $x\neq y'$ since
+they lie in different parts; so $x=x'$ or $y=y'$. Pairs that meet in this way pairwise all have the same $x$ or all have
+the same $y$. In the first case $y\in N(a)\cap N(x)\setminus\{b\}$, in the second $x\in N(b)\cap N(y)\setminus\{a\}$. So
+an edge lies on at most $t-2$ four-cycles, and a vertex $z$ on at most $c_4(z)\le(t-2)d(z)/2$ of them.
+
+For $u\neq v$ let $p(u,v)$ be the number of paths $uabv$. The ends of such a path lie in different parts, so $p(u,v)>0$
+for at most $2|X|\cdot|Y|\le m^2/2$ ordered pairs. Two different paths $uabv$ and $ua'b'v$ share an inner vertex, since
+otherwise they form a hexagon, and $a\neq b'$ since $a$ and $b'$ lie in different parts. If $a=a'$, then $abvb'$ is a
+four-cycle and $u$ is a neighbour of its vertex $a$; if $b=b'$, then $uaba'$ is a four-cycle and $v$ is a neighbour of
+its vertex $b$. The pair of paths is determined by the case, the four-cycle, its vertex $a$ or $b$, the order of the
+two vertices next to that vertex on the cycle, and $u$ or $v$, so
+\[
+\sum_{u,v}p(u,v)\bigl(p(u,v)-1\bigr)\ \le\ 4\sum_z d(z)c_4(z)\ \le\ 2(t-2)\sum_z d(z)^2 .
+\]
+Let $W$ be the number of walks $v_0v_1v_2v_3$ with $v_{i+1}\neq v_{i-1}$. Each is a path, as $H$ is bipartite, so with
+$p-1\le p(p-1)/2$ we get $W=\sum_{u,v}p(u,v)\le m^2/2+(t-2)\sum_z d(z)^2$. On the other hand
+$W=2\sum_{ab\in E(H)}(d(a)-1)(d(b)-1)$ and $\sum_z d(z)^2=\sum_{ab\in E(H)}(d(a)+d(b))$. For large $N$ we have $\delta-1\ge\frac12 m^{1/3}\ge1$, and for $x,y\ge\delta-1$ we have
+$x+y+2\le xy\,(2/(\delta-1)+2/(\delta-1)^2)\le 4xy/(\delta-1)$, so $\sum_z d(z)^2\le 2W/(\delta-1)$ and
+\[
+W\Bigl(1-\frac{2(t-2)}{\delta-1}\Bigr)\ \le\ \frac{m^2}2 .
+\]
+Since $\delta-1\ge\frac12 m^{1/3}$, we get $2(t-2)/(\delta-1)\le 4cN^{1/3}m^{-1/3}\le 4c(2/\varepsilon)^{1/4}$,
+which is at most $\varepsilon$ for a suitable $c$. Since $H$ has minimum degree at least $2$, Alon, Hoory and Linial
+\cite{ahl} (in the form of \cite[Proposition 6]{lv}) give
+$W\ge md(d-1)^2\ge\frac12(1+2^{1/3}\varepsilon)^3m^2(1-O(m^{-1/3}))$. Then
+$(1+2^{1/3}\varepsilon)^3(1-\varepsilon)\le1+o(1)$, which is false for $0<\varepsilon\le\frac12$.
+\end{proof}
+
+The constant $c$ in Proposition~\ref{prop:bipt} cannot be made large: by part (b) of the next proposition, for every
+$c>2^{-1/3}/(4-2^{5/4})\approx0.49$ the conclusion fails once $\varepsilon$ is small enough (the factor $2^{-1/3}$
+converts $(N/2)^{1/3}$ into $N^{1/3}$). Copying vertices of the incidence graph of a
+generalized quadrangle produces four-cycles but, if done with care, no hexagon.
+
+\begin{proposition}\label{prop:oriented}
+Let $I$ be the incidence graph of a generalized quadrangle of order $q$, with $M=(q+1)(q^2+1)$ points and $M$ lines.
+\begin{itemize}
+\item[(a)] Let $A$ be a set of vertices of $I$, and for each $u\in A$ add a new vertex $u'$ joined to a set
+$S_u\subseteq N_I(u)$. If no edge $uw$ of $I$ has $u,w\in A$, $w\in S_u$ and $u\in S_w$, the resulting graph $J$ has no
+$C_6$, and two vertices of $J$ have at most $\max(2,\max_{u\in A}|S_u|)$ common neighbours.
+\item[(b)] For every $c>1/(4-2^{5/4})\approx0.6167$ there is $\varepsilon>0$ such that for infinitely many $N$ some
+bipartite graph on $N$ vertices with no $C_6$ and no $K_{2,t}$, $t\le c(N/2)^{1/3}$, has at least
+$(1+\varepsilon)(N/2)^{4/3}$ edges.
+\item[(c)] Let $\varepsilon>0$. Suppose vertices of degree at least $3$, each adjacent only to vertices of $I$, are added
+to $I$, and the resulting graph is bipartite and has $N$ vertices, no $C_6$, no $K_{2,t}$ and at least
+$(1+\varepsilon)(N/2)^{4/3}$ edges.
+Then $t\ge(1/(4-2^{5/4})-o(1))(N/2)^{1/3}$ as $q\to\infty$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) Map each $u'$ to $u$. A hexagon $C$ in $J$ maps to a closed walk of length $6$ in $I$, since $J$ has no edge
+between two new vertices. As $I$ has girth $8$, the edges of this walk form a tree $T$, and the walk traverses each
+edge of $T$ an even number of times, as a closed walk in a tree crosses each edge as often in one direction as in the
+other. A vertex of $T$ is visited at most twice, since it has at most two preimages and
+the vertices of $C$ are distinct; it is visited half as many times as the walk traverses edges at it. If $T$ had one
+or two edges, some vertex would be visited three times. So $T$ has three edges, each traversed twice, and every vertex
+of $T$ is visited $\deg_T$ times; hence $T$ is a path $abcd$, and $b,c\in A$ with $b,b',c,c'$ on $C$. The vertex $a$
+is visited once, so its preimage on $C$ is adjacent to both $b$ and $b'$, and likewise for $d$, $c$ and $c'$. The
+remaining neighbours on $C$ of $b$ and $b'$ are $c$ and $c'$ in some order, and $b'c'$ is not an edge, so $b\in S_c$ and
+$c\in S_b$, which is excluded.
+
+Common neighbours: $u'$ and $u$ have $|S_u|$ of them. Two vertices of $I$ on the same side have at most one common
+neighbour $w$ in $I$, and at most one more, $w'$. A vertex $x$ of $I$ and a new vertex $w'$ with $w\neq x$ have common
+neighbours only in $N_I(x)\cap N_I(w)$, and so do $u'$ and $w'$ with $u\neq w$; that is at most one.
+
+(b) Let $q$ be prime, take the generalized quadrangle $W(q)$, and fix $1<\kappa<2(2^{3/4}-1)$. Put $\beta=\kappa-1$
+and $\tau=1/\kappa$. Let $A$ consist of all points and a set $B$ of lines, each line in $B$ independently with
+probability $\beta$. For $L\in B$ let $S_L$ be a uniformly random set of $\lceil\tau(q+1)\rceil$ points of $L$, the sets
+$S_L$ chosen independently of one another and of $B$, and for a
+point $p$ let $S_p$ be the set of lines $L\ni p$ with $L\notin B$ or $p\notin S_L$. Each edge of $I$ is then doubled
+exactly once and the condition of (a) holds, so $J$ has $2M(q+1)$ edges and $N=3M+|B|$ vertices. For a point $p$,
+$q+1-|S_p|$ is a sum of $q+1$ independent indicators, one for each line $L$ through $p$ (that $L\in B$ and
+$p\in S_L$), each of mean $\beta\lceil\tau(q+1)\rceil/(q+1)$. So $q+1-|S_p|$ has mean $\beta\tau(q+1)+O(1)$, and
+$|S_p|$ has mean $(q+1)(1-\beta\tau)+O(1)=\tau(q+1)+O(1)$, since $\beta\tau=1-\tau$. By Chernoff's bound and a
+union bound over the $M=O(q^3)$ points, with probability $1-o(1)$ every $|S_p|$ and $|S_L|$ is at most
+$\tau q+q^{2/3}$, and $|B|=(\beta+o(1))M$. By (a), $J$ has no $K_{2,t}$ with $t=\lfloor\tau q+q^{2/3}\rfloor+1$. Since
+$N/2=(1+\kappa/2+o(1))q^3$,
+\[
+\frac{e(J)}{(N/2)^{4/3}}\to\frac{2}{(1+\kappa/2)^{4/3}}>1,\qquad \frac{t}{(N/2)^{1/3}}\to \frac1\kappa\Bigl(1+\frac\kappa2\Bigr)^{-1/3}.
+\]
+With $z=(1+\kappa/2)^{1/3}$ we have $\kappa=2(z^3-1)$, and the second limit is $1/(2z(z^3-1))$, which decreases to
+$1/(2\cdot2^{1/4}(2^{3/4}-1))=1/(4-2^{5/4})$ as $\kappa$ increases to $2(2^{3/4}-1)$, where $z=2^{1/4}$.
+
+(c) The neighbours of a new vertex $v$ lie on one side of $I$, as $I$ is connected and the graph is bipartite. If two
+of them, $x$ and $y$, are at distance four in $I$, then $v$ lies on a hexagon, and pairwise collinear points
+(or pairwise concurrent lines) of a generalized quadrangle lie on a common line (point). So $N(v)\subseteq N_I(u)$ for
+some $u$, unique as $|N(v)|\ge2$; call $v$ a copy of $u$. Two copies $v,v'$ of $u$ with a common neighbour $x$ have
+$y\in N(v)\setminus\{x\}$ and $z\in N(v')\setminus\{x,y\}$, as both have degree at least $3$, and then $uyvxv'zu$ is a
+hexagon. If a copy $v$ of $u$ contains $w$ and a copy $v'$ of $w$ contains $u$, then with $a\in N(v)\setminus\{w\}$ and
+$d\in N(v')\setminus\{u\}$ the cycle $a\,u\,v'\,d\,w\,v\,a$ is a hexagon. Hence the map sending an added edge $vw$, $v$ a
+copy of $u$, to the edge $uw$ of $I$ is injective, and at most $M(q+1)$ edges are added. Let $\kappa M$ vertices of
+average degree $\sigma(q+1)$ be added, so that $\sigma\le1$ (a copy of $u$ has at most $q+1$ neighbours) and
+$\kappa\sigma\le1$, and let $\rho_q=((q+1)^2/(q^2+1))^{1/3}\to1$. A copy
+$v$ of $u$ has $d(v)$ common neighbours with $u$, so $t-1\ge\sigma(q+1)$, and the edge condition reads
+$(1+\kappa\sigma)\rho_q\ge(1+\varepsilon)(1+\kappa/2)^{4/3}$. This forces $(1+\kappa/2)^{4/3}\le2\rho_q/(1+\varepsilon)$, so
+$\kappa<2(2^{3/4}-1)$ for large $q$, and $\kappa\sigma\ge\varepsilon/2$, so $\kappa\ge\varepsilon/2$. Then
+\[
+\frac{t}{(N/2)^{1/3}}\ \ge\ \frac{\sigma(q+1)}{((1+\kappa/2)M)^{1/3}}\ \ge\ \frac{(1+\kappa/2)-(1+\kappa/2)^{-1/3}}{\kappa}-o(1).
+\]
+With $z$ as in (b), the right-hand side is $\frac{z^3-z^{-1}}{2(z^3-1)}-o(1)=\frac12\bigl(1+\frac1{z^3+z^2+z}\bigr)-o(1)$,
+which decreases in $z$; as $z<2^{1/4}$, it is at least $\frac12\bigl(1+(2^{1/4}+2^{1/2}+2^{3/4})^{-1}\bigr)-o(1)
+=1/(4-2^{5/4})-o(1)$.
+\end{proof}
+
+\begin{remark}\label{rem:lowdeg}
+In Proposition~\ref{prop:oriented}(c) the added vertices need not have degree at least $3$. The proof uses that hypothesis only to make the map on
+added edges injective, so let it apply to the $\kappa M$ added vertices of degree at least $3$, of average degree
+$\sigma(q+1)$, and count each of the remaining $\lambda M$ added vertices as at most two edges. With
+$w=1+\kappa/2+\lambda/2$ we have $N/2=wM$, and the edge condition reads
+$(1+\kappa\sigma)\rho_q+2\lambda M^{-1/3}\ge(1+\varepsilon)w^{4/3}$. As $\kappa\sigma\le1$, $w^{4/3}\ge1+2\lambda/3$ and
+$M^{-1/3}=\rho_q/(q+1)$, this gives $\lambda\le4$ for large $q$, so $2\lambda M^{-1/3}=o(1)$ and
+$(1+\kappa\sigma)\rho_q\ge(1+\varepsilon/2)w^{4/3}$ for large $q$. The argument of (c) then runs with $w\ge1+\kappa/2$ in
+place of $1+\kappa/2$ and gives $t/(N/2)^{1/3}\ge(w-w^{-1/3})/\kappa-o(1)$, which is at least the bound displayed there
+because $x-x^{-1/3}$ is increasing.
+\end{remark}
+
+\section{The constant for $k=5$}
+Here $\cF_5$ contains $C_7$ and $K_{2,5}$, so $D_5(n)\le\ex(n,\{K_{2,5},C_7\})\sim 2(n/2)^{3/2}$ by \cite{aksv}, while
+$K_{2,5}$-free bipartite graphs may contain bipartite members of $\cF_5$, such as the theta graph with paths of lengths
+$2,2,4$. By Lemma~\ref{lem:girth} every $C_4$-free bipartite graph is $\cF_5$-free, which gives $D_5(n)\ge
+(1-o(1))(n/2)^{3/2}$. We show that this is the truth.
+
+\begin{proposition}\label{prop:bip5}
+Let $G$ be an $\cF_5$-free bipartite graph with parts $X,Y$, $|X|=m\le|Y|=N$. For $a\in X$ and $b\in X\setminus\{a\}$
+put $C_b=N(a)\cap N(b)$. Then the sets $C_b$ with $|C_b|\ge 2$ either consist of one set, or all lie inside one
+$3$-set (and there are at most $9$ of them), or are $2$-sets through a common vertex $y\in N(a)$. Consequently
+$\sum_b(|C_b|-1)^+\le\max(24,d(y))\le \max(24,\Delta_Y)$, where $y$ is the centre in the last case, and $e(G)\le(1+o(1))(n/2)^{3/2}$ for $n=m+N$.
+\end{proposition}
+\begin{proof}
+Any two vertices on one side have at most $4$ common neighbours, since $K_{2,5}\in\cF_5$. If $|C_b\cup C_c|\ge 4$ for
+two of the sets, choose $T\subseteq C_b\cup C_c$, $|T|=4$, containing two vertices of each; then $\{a,b,c\}\cup T$ spans
+a graph on $7$ vertices with minimum degree $2$, a member of $\cF_5$. So all sets have size at most $4$ and pairwise
+unions of size at most $3$, and the three cases follow: a $4$-set excludes every other set; a $3$-set forces all sets
+into it, and each pair in it has at most $3$ common neighbours besides $a$; otherwise the $2$-sets pairwise meet, so
+they form a star or lie in a triangle. In the star case every $b$ is a neighbour of the centre.
+
+For the edge bound, if $m<n^{0.6}$ the K\H{o}v\'ari--S\'os--Tur\'an bound \cite{kst} for $K_{2,5}$ gives $e\le 2mN^{1/2}+N=o(n^{3/2})$.
+Otherwise delete the vertices of $Y$ of degree more than $D=m^{0.9}$; since $\sum_y d_y^2\le 4m^2+e$, they carry
+$o(n^{3/2})$ edges. In what remains
+\[
+\sum_{y}\binom{d_y}2=\sum_{\{a,b\}\subseteq X}|N(a)\cap N(b)|\le\binom m2+\sum_a\sum_b(|C_b|-1)^+\le\binom m2+m\max(24,D),
+\]
+which is $(\tfrac12+o(1))m^2$, and convexity gives $e\le(1+o(1))mN^{1/2}+N$. On $m\le n/2$ the function
+$m(n-m)^{1/2}$ is increasing, so $e\le(1+o(1))(n/2)^{3/2}$.
+\end{proof}
+
+Let $B_5$ be the family of bipartite members of $\cF_5$. We use the notion of smoothness from \cite{aksv}: a family
+$\mathcal B$ of bipartite graphs is $(\alpha,\beta)$-smooth with relative density $\rho$ if
+$z(m,N;\mathcal B)=\rho\,mN^{\alpha-1}+O(N^\beta)$ for all $m\le N$, where $z(m,N;\mathcal B)$ is the largest number of
+edges of an $m$ by $N$ bipartite $\mathcal B$-free graph.
+
+\begin{proposition}\label{prop:smooth}
+$B_5$ is $(3/2,\,1.27)$-smooth with relative density $1$.
+\end{proposition}
+\begin{proof}
+Upper bound. Take $G$ as in Proposition~\ref{prop:bip5}. If $m<24N^{1/4}$, then $e\le N+2mN^{1/2}\le mN^{1/2}+24N^{3/4}+N$.
+Otherwise put $D=mN^{-1/4}\ge 24$ and delete the vertices of $Y$ of degree more than $D$; they carry at most
+$(4m^2+e)/D\le 4mN^{1/4}+2N^{3/4}+N/24$ edges. In the rest $S:=\sum_y\binom{d_y}2\le\binom m2+mD$, and
+$e'(e'-N)\le 2NS$ gives $e'\le N+mN^{1/2}(1+2D/m)^{1/2}\le N+mN^{1/2}+mN^{1/4}$. In total
+$e\le mN^{1/2}+5mN^{1/4}+2N+2N^{3/4}=mN^{1/2}+O(N^{5/4})$.
+
+Lower bound. A $C_4$-free bipartite graph is $B_5$-free. Let $q$ be the largest prime with $q^2+q+1\le N$; by
+Baker, Harman and Pintz \cite{bhp}, $q\ge N^{1/2}-O(N^{0.2625})$. Taking $\min(m,q^2+q+1)$ lines of $PG(2,q)$ against
+$q^2+q+1$ of the points gives at least $mN^{1/2}-O(N^{1.27})$ edges.
+\end{proof}
+
+\begin{theorem}\label{thm:k5}
+$D_5(n)=(1+o(1))(n/2)^{3/2}$, that is, $f(n,5)=n^2/2-(2^{-3/2}+o(1))n^{3/2}$. Moreover every $\cF_5$-free graph on $n$
+vertices with at least $(1-o(1))(n/2)^{3/2}$ edges can be made bipartite by deleting $o(n^{3/2})$ edges.
+\end{theorem}
+
+The proof follows the proof of \cite[Theorem 1.5]{aksv} with $s=2$, $t=5$, $k=7$. The general theorem
+\cite[Theorem 1.3]{aksv} does not apply as stated: for $\alpha=3/2$ its embedding lemma produces only odd cycles of
+length at least $9$, and $\cF_5$ contains no $C_9$. The two ingredients are decoupled: the embedding uses only that $G$ is
+$K_{2,5}$-free and yields $C_7$, while the density transfer uses the smooth family $B_5$, of which every $\cF_5$-free
+graph is free.
+
+\begin{proof}[Proof of Theorem~\ref{thm:k5}]
+The lower bound is Lemma~\ref{lem:girth} with the incidence graphs of projective planes. For the upper bound fix
+$\gamma>0$, let $p=n^{-1/2}$, $\tau=\tfrac12-\tfrac12(1-2^{3/2}\gamma)^2+\gamma$, $d\le\gamma/2$, and choose $\varepsilon$
+small for \cite[Lemma 4.1]{aksv} (with $\mathcal B=B_5$, $\rho=1$, $\alpha=3/2$; the lemma needs only the upper half of
+smoothness, for $m\le n_i$) and for the embedding below. Let $G$ be $\cF_5$-free with
+$e(G)\ge(2^{-1/2}-\gamma)p\,n^2/2$. As $G$ is $K_{2,5}$-free, $e(G)\le n^{3/2}+n/4\le 2pn^2$, and Scott's sparse
+regularity lemma \cite{scott} gives an $(\varepsilon,p)$-regular partition with $t$ clusters, $\varepsilon^{-1}\le t\le T$,
+and an $(\varepsilon,d,p)$-cluster graph $R$. By \cite[Lemma 4.1]{aksv} with $\mu=\tfrac12-\tau+\gamma$,
+$e(R)\ge(\tfrac14-\tau)t^2$. If a cluster lies in $\tau t^2$ triangles of $R$, the embedding below gives $C_7\subseteq G$,
+which is impossible. Otherwise \cite[Lemma 5.1]{aksv} makes $R$ bipartite after deleting $9\tau^{1/4}t^2$ edges, and
+\cite[Lemma 4.1]{aksv} with $\mu=18\tau^{1/4}+2\gamma$ bounds the edges of $G$ outside the corresponding bipartite subgraph by
+$\delta(\gamma)n^{3/2}$ with $\delta(\gamma)\to0$ as $\gamma\to0$. That subgraph is $\cF_5$-free and bipartite, so Proposition~\ref{prop:bip5} bounds it by
+$(1+o(1))(n/2)^{3/2}$.
+
+Embedding. This is \cite[Lemma 3.4]{aksv} for $s=2$, $t=5$, $k=7$; we write it out. Let clusters have size $M$, so
+$tM\ge(1-\varepsilon)n$, and let cluster $A$ lie in at least $\tau t^2$ triangles of $R$. The edges of $R$ that form a
+triangle with $A$ span a graph with at least $\tau t^2$ edges, hence a subgraph $H$ of minimum degree at least $\tau t$,
+and every cluster of $H$ is adjacent to $A$. Take an edge $BB'$ of $H$, a set $\mathcal C$ of $\tau t/4$ neighbours of $B$
+in $H$ other than $B'$, and a set $\mathcal C'$ of $\tau t/4$ neighbours of $B'$ outside $\mathcal C\cup\{B\}$. From each
+$X\in\mathcal C$ delete the fewer than $\varepsilon M$ vertices with fewer than $(d-\varepsilon)pM$ neighbours in $B$, and
+likewise for $\mathcal C'$ and $B'$; let $U,U'$ be the unions of the trimmed clusters.
+
+For trimmed $X\in\mathcal C$ the pair $(A,X)$ is $(3\varepsilon,p)$-regular of relative density at least $d-\varepsilon$,
+so fewer than $3\varepsilon M$ vertices of $A$ have fewer than $(d-4\varepsilon)p|X|$ neighbours in $X$. Averaging, fewer
+than $M/4$ vertices of $A$ are bad for more than $12\varepsilon|\mathcal C|$ clusters of $\mathcal C$, and likewise for
+$\mathcal C'$; take $v\in A$ good for both. Then $N_1=N(v)\cap U$ and $N_1'=N(v)\cap U'$ have size at least
+$d\tau n^{1/2}/10$.
+
+Each $x\in N_1$ has at least $(d/2)Mn^{-1/2}$ neighbours in $B$, and a vertex of $B$ has at most $4$ neighbours in
+$N_1\subseteq N(v)$, as otherwise it forms $K_{2,5}$ with $v$. Hence $N_2=N(N_1)\cap B$ has $|N_2|\ge d^2\tau M/80$, which
+exceeds $\varepsilon M$ for small $\varepsilon$; likewise $N_2'\subseteq B'$. By regularity of $(B,B')$ the graph
+$G[N_2,N_2']$ has average degree at least $(d/2)p\min(|N_2|,|N_2'|)\ge 4$ for large $n$, so it has a subgraph of minimum degree $2$
+and hence a path $y_1y_2y_3y_4$ with $y_1,y_3\in N_2$ and $y_2,y_4\in N_2'$. With $x\in N_1$ adjacent to $y_1$ and
+$x'\in N_1'$ adjacent to $y_4$, the closed walk $v\,x\,y_1\,y_2\,y_3\,y_4\,x'\,v$ is a $7$-cycle: its vertices lie in the
+distinct clusters $A$, a cluster of $\mathcal C$, $B$, $B'$, $B$, $B'$, a cluster of $\mathcal C'$, and $y_1\ne y_3$,
+$y_2\ne y_4$.
+\end{proof}
+
+Since $2^{-3/2}<2^{-1}$, $f(n,5)>f(n,3)$ for large $n$. In the exact values (Section~\ref{sec:small}),
+$f(n,3)-f(n,5)=4,3,3,1,0,-3$ for $n=9,\dots,14$, so the order reverses first at $n=14$.
+
+\section{Small values}\label{sec:small}
+The values below come from an exact search that builds graphs by adding a vertex of minimum degree, with isomorphism
+rejection; it reproduces the known values of $f(n,2)$ and $f(n,3)$ \cite{oeis} at $n=6,8,10$, and at $n=9$ it agrees
+with a separate SAT and integer-programming computation ($f(9,3)=22$, $f(9,4)=21$, $f(9,5)=18$). The values of $f(n,4)$
+for $10\le n\le 15$ rest on this one program; $f(16,4)$ and the rows $k=5,6$ were computed twice, by the same program
+on a second machine, with identical output. The program also gives $f(17,4)=107$, from two runs on one machine: a search for graphs with at least $29$ edges found the
+maximum $29$, and a search for graphs with at least $30$ edges found none. The
+$29$-edge graph it returns was checked separately to be $\cF_4$-free and edge-maximal, so $f(17,4)\le107$ does not depend on
+the search. In the same way $f(18,4)=121$: a search for graphs with at least $32$ edges found the maximum $32$, a search
+for graphs with at least $33$ edges found none, and the $32$-edge graph was checked separately to be $\cF_4$-free.
+
+\begin{center}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+$n$ & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16\\
+\midrule
+$f(n,4)$ & 4 & 9 & 15 & 21 & 28 & 37 & 46 & 56 & 67 & 80 & 93\\
+$f(n,5)$ & & & & 18 & 26 & 34 & 44 & 54 & 66 & & \\
+$f(n,6)$ & & & & 13 & 21 & 30 & 40 & 50 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=6$ and $n\le 12$ the extremal complement is $K_7$ with pendant edges; $n=13$ is the first value above it.
+
+\section{Open questions}
+For $k=4$ the upper limit of $D_4(n)/n^{4/3}$ is $1/2$ (Theorem~\ref{thm:k4}), while the lower limit is only known to
+be at least $2^{-4/3}$. The gap comes from the sparseness of the orders $q=2^{2a+1}$ for which $W(q)$ has a polarity.
+Is $D_4(n)=(1/2+o(1))n^{4/3}$ for every $n$, as $D_2(n)=\ex(n,C_4)$ is? This needs $\cF_4$-free graphs with about
+$n^{4/3}/2$ edges for $n$ between consecutive values $q^3+q^2+q+1$, $q=2^{2a+1}$.
+
+For $k=8$ the polarity graphs of generalized hexagons give $\limsup D_8(n)/n^{6/5}\ge 1/2$. Is the upper limit equal to
+$1/2$? The proof of Theorem~\ref{thm:k4} needs the pairs of vertices joined by two paths of length five to be rare. An
+$\cF_8$-free graph may contain many four-, six- and eight-cycles, since a forbidden subgraph needs ten vertices; for
+instance two four-cycles may share an edge, so fact (c) fails, and we do not know how to bound these pairs.
+
+For the other even $k$ there is no polarity graph to compare with, and the constant of the bipartite constructions of
+Theorem~\ref{thm:orders} is not known to be the right one.
+
+By Corollary~\ref{cor:bip4}, a family of $\cF_4$-free graphs with $(2^{-4/3}+\varepsilon)n^{4/3}$ edges for every $n$
+would have to be far from bipartite. A bipartite hexagon-free graph on $N$ vertices has at most $(1/2+o(1))N^{4/3}$
+edges \cite[Theorem 1.2]{fnv}, and the $m\times 2m$ graphs of \cite[Section 2]{fnv}, two copies of the incidence graph
+of a generalized quadrangle glued along one side, have about $2\cdot 3^{-4/3}N^{4/3}\approx 0.462\,N^{4/3}$ edges. In
+these graphs a vertex and its copy have $q+1=(1+o(1))(N/3)^{1/3}$ common neighbours, while by Corollary~\ref{cor:bip4} a
+bounded $t$ cannot give more than $(1+o(1))(N/2)^{4/3}$. Copying only a fraction $\kappa$ of one side, each copy joined
+to $s\ge 2$ of the $q+1$ neighbours of its original, gives a subgraph of the same graph, hence hexagon-free, in which
+two vertices have at most $s$ common neighbours; it has about $(1+\kappa s/q)(1+\kappa/2)^{-4/3}(N/2)^{4/3}$ edges, more
+than $(N/2)^{4/3}$ by a constant factor once $1+\kappa s/q>(1+\kappa/2)^{4/3}$. Since $N/2=(1+o(1))(1+\kappa/2)q^3$, the
+resulting condition on $t=s+1$ is weakest, among $0<\kappa\le1$, at $\kappa=1$: there $s/q>(3/2)^{4/3}-1\approx0.717$,
+that is, $t\ge(\frac32-(\frac23)^{1/3}+\delta)(N/2)^{1/3}\approx(0.626+\delta)(N/2)^{1/3}$ suffices for infinitely
+many $N$. Copies on both sides, with every edge of the quadrangle doubled from one end only, lower the constant to
+$1/(4-2^{5/4})\approx0.617$ (Proposition~\ref{prop:oriented}(b)); by Proposition~\ref{prop:bipt}, no $t=o(N^{1/3})$
+gives an excess. What is the least $c$ such that
+bipartite graphs with no $C_6$ and no $K_{2,t}$, $t\le c(N/2)^{1/3}$, can have $(1+\varepsilon)(N/2)^{4/3}$ edges for some
+$\varepsilon>0$ and infinitely many $N$? The proof of Proposition~\ref{prop:bipt} compares $t$ with the minimum degree
+of a subgraph whose order it controls only up to a factor depending on $\varepsilon$, so its $c$ tends to $0$ with
+$\varepsilon$.
+
+Proposition~\ref{prop:oriented}(c) and Remark~\ref{rem:lowdeg} show that $1/(4-2^{5/4})$ is the limit of what can be
+obtained by adding to the incidence graph of a generalized quadrangle new vertices joined only to its vertices; an
+answer below it needs a different host graph, or added vertices joined to one another.
+
+For odd $k\ge 7$
+the method of Theorem~\ref{thm:k5} would need the smoothness of a family containing graphs like the theta graph of
+Lemma~\ref{lem:parity}, and even $C_6$ is not known to be smooth \cite{aksv}.
+
+\section*{Data and code availability}
+The scripts that check the small cases, the exact values of $f(n,k)$ in Section~\ref{sec:small} and the program that
+computed them are in release v1.0 of \url{https://github.com/yspennstate/erdos614}
+(\url{https://github.com/yspennstate/erdos614/releases/tag/v1.0}), with SHA-256 checksums of the outputs.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+\bibitem{aksv} P. Allen, P. Keevash, B. Sudakov and J. Verstra\"ete, Tur\'an numbers of bipartite graphs plus an odd
+cycle, J. Combin. Theory Ser. B 106 (2014) 134--162 (arXiv:1210.3805; numbering as in arXiv v1).
+\bibitem{ahl} N. Alon, S. Hoory and N. Linial, The Moore bound for irregular graphs, Graphs Combin. 18 (2002) 53--57.
+\bibitem{bhp} R. C. Baker, G. Harman and J. Pintz, The difference between consecutive primes II, Proc. London Math. Soc.
+83 (2001) 532--562.
+\bibitem{benson} C. T. Benson, Minimal regular graphs of girths eight and twelve, Canad. J. Math. 18 (1966) 1091--1094.
+\bibitem{ep614} T. F. Bloom, Erd\H{o}s Problem 614, erdosproblems.com/614, accessed December 2026.
+\bibitem{bs} B. Bollob\'as and E. Szemer\'edi, Girth of sparse graphs, J. Graph Theory 39 (2002) 194--200.
+\bibitem{bondysim} J. A. Bondy and M. Simonovits, Cycles of even length in graphs, J. Combin. Theory Ser. B 16 (1974)
+97--105.
+\bibitem{brown} W. G. Brown, On graphs that do not contain a Thomsen graph, Canad. Math. Bull. 9 (1966) 281--285.
+\bibitem{dims} S. Das, S. S. Islam, A. Mohapatra and S. Sen, An improved upper bound for the Tur\'an number of the
+hexagon, arXiv:2609.10003, 2026.
+\bibitem{egm} B. Ergemlidze, E. Gy\H{o}ri and A. Methuku, Tur\'an number of an induced complete bipartite graph plus an
+odd cycle, arXiv:1707.06482, 2017.
+\bibitem{erss} P. Erd\H{o}s, T. Reid, R. Schelp and W. Staton, Sizes of graphs with induced subgraphs of large maximum
+degree, Discrete Math. 158 (1996) 283--286.
+\bibitem{fur} Z. F\"uredi, On the number of edges of quadrilateral-free graphs, J. Combin. Theory Ser. B 68 (1996) 1--6.
+\bibitem{fur96} Z. F\"uredi, New asymptotics for bipartite Tur\'an numbers, J. Combin. Theory Ser. A 75 (1996) 141--144.
+\bibitem{fnv} Z. F\"uredi, A. Naor and J. Verstra\"ete, On the Tur\'an number for the hexagon, Adv. Math. 203 (2006)
+476--496.
+\bibitem{kst} T. K\H{o}v\'ari, V. T. S\'os and P. Tur\'an, On a problem of K. Zarankiewicz, Colloq. Math. 3 (1954) 50--57.
+\bibitem{lv} T. Lam and J. Verstra\"ete, A note on graphs without short even cycles, Electron. J. Combin. 12 (2005) N5.
+\bibitem{luwpol} F. Lazebnik, V. A. Ustimenko and A. J. Woldar, Polarities and $2k$-cycle-free graphs, Discrete Math.
+197/198 (1999) 503--513.
+\bibitem{luw} F. Lazebnik, V. A. Ustimenko and A. J. Woldar, A new series of dense graphs of high girth, arXiv:math/9501231, 1995.
+\bibitem{ly} X.-C. Liu and X. Yang, On the Tur\'an number of generalized theta graphs, arXiv:2103.10200, 2021.
+\bibitem{oeis} OEIS Foundation, sequences A400627, A400628, A400809, oeis.org, accessed December 2026.
+\bibitem{pt} O. Pikhurko and A. Thomason, Disjoint subgraphs of large maximum degree, Discrete Math. 248 (2002) 125--141.
+\bibitem{scott} A. Scott, Szemer\'edi's regularity lemma for matrices and sparse graphs, Combin. Probab. Comput. 20
+(2011) 455--466.
+\bibitem{tangma} Q. Tang, comment on Problem 614 with a note written jointly with Ma, erdosproblems.com/forum/thread/614,
+7 January 2026.
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI systems working on open problems in mathematics. The author chose
+the problem and set the direction of the work. The arguments rest on results of F\"uredi, Naor and Verstra\"ete
+\cite{fnv}, Lam and Verstra\"ete \cite{lv}, Alon, Hoory and Linial \cite{ahl} and Allen, Keevash, Sudakov and
+Verstra\"ete \cite{aksv}, which are theirs. The text and
+proofs were drafted with Claude Opus 5.5 (Anthropic), in about a dozen working sessions on
+one day, each continuing the draft from the last; Claude Fable 5.2 sessions read the literature. Each statement about
+small graphs was checked by a Python script run against a control that must fail, and the exact values of $f(n,k)$
+were computed by a separate exhaustive search on a Linux server. Before posting, every proof was read by reviewers that
+had not seen the drafting: separate Claude sessions, which between them read every section containing a proof, and one OpenAI Codex
+session (GPT-6.2), which read the $k=4$ section and Proposition~\ref{prop:oriented}. No proof assistant was used. References were checked against
+Crossref records or the papers themselves. The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+\end{document}

@@ -1,0 +1,23 @@
+START_2026-12-10T14:25:15Z
+k=4 N=18 greedy/given lower bound T=33
+  level n=1 thr=0 kept=1 emax=0
+  level n=2 thr=1 kept=1 emax=1
+  level n=3 thr=2 kept=2 emax=3
+  level n=4 thr=3 kept=7 emax=6
+  level n=5 thr=4 kept=26 emax=10
+  level n=6 thr=5 kept=76 emax=11
+  level n=7 thr=6 kept=245 emax=12
+  level n=8 thr=8 kept=656 emax=13
+  level n=9 thr=10 kept=1688 emax=15
+  level n=10 thr=12 kept=3653 emax=17
+  level n=11 thr=14 kept=7048 emax=18
+  level n=12 thr=16 kept=14009 emax=20
+  level n=13 thr=18 kept=29931 emax=22
+  level n=14 thr=21 kept=14464 emax=24
+  level n=15 thr=24 kept=2929 emax=25
+  level n=16 thr=27 kept=84 emax=27
+  level n=17 thr=30 kept=0 emax=None
+  level n=18 thr=33 kept=0 emax=None
+NO graph >= T found: T was not a lower bound?!
+EXIT_0
+END_2026-12-10T14:32:42Z
