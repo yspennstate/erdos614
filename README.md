@@ -19,4 +19,7 @@ that must fail, and prints `ALL PASS` (or the equivalent) when every check holds
 `code/exf.py` is the exhaustive search for the exact values of f(n,k) in the section on small values
 (`python exf.py k n T` looks for an F_k-free graph on n vertices with at least T edges). Its outputs are in `data/`.
 
-The checksum files list paths relative to their folders: run \ and \.
+The checksum files list paths relative to their folders, so check them from inside each folder:
+
+    cd code && shasum -a 256 -c ../SHA256SUMS_code.txt
+    cd data && shasum -a 256 -c ../SHA256SUMS_data.txt
